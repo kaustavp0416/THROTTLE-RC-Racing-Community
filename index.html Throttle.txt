@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THROTTLE — RC Racing Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --red: #e8281a;
+    --red-dim: #7a140e;
+    --yellow: #f5c400;
+    --gray: #1c1c1c;
+    --gray-mid: #2e2e2e;
+    --gray-lite: #555;
+    --text-muted: #888;
+    --font-head: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--font-head);
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .logo span { color: var(--red); }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav ul a {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 3px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .nav-cta:hover { background: #c5220f; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 3.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--yellow); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 38ch;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #c5220f; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: #666; }
+
+  .hero-right {
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-graphic {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .stat-item {
+    padding: 2rem;
+    border-right: 1px solid #1e1e1e;
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* MAIN LAYOUT */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    padding: 3rem 2.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .feed-col { padding-right: 3rem; }
+  .sidebar-col { border-left: 1px solid #1e1e1e; padding-left: 2rem; }
+
+  /* SECTION HEADERS */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #1e1e1e;
+    padding-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .section-tag {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--red);
+    background: rgba(232,40,26,0.12);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+  .section-link {
+    margin-left: auto;
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .section-link:hover { color: var(--white); }
+
+  /* POST CARDS */
+  .post-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .post-card:hover { background: rgba(255,255,255,0.02); }
+  .post-card.featured {
+    grid-template-columns: 1fr;
+    padding: 0 0 1.4rem 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .post-img {
+    width: 110px;
+    height: 75px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .post-img-lg {
+    width: 100%;
+    height: 220px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .post-img svg, .post-img-lg svg {
+    width: 100%; height: 100%;
+    display: block;
+  }
+
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+  .badge-race { background: rgba(232,40,26,0.15); color: #ff5a4e; }
+  .badge-challenge { background: rgba(245,196,0,0.15); color: #f5c400; }
+  .badge-event { background: rgba(55,138,221,0.15); color: #5ba4e8; }
+  .badge-result { background: rgba(29,158,117,0.15); color: #2fc99a; }
+
+  .post-title {
+    font-family: var(--font-head);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    text-decoration: none;
+    display: block;
+  }
+  .post-title:hover { color: var(--yellow); }
+  .post-title.lg { font-size: 1.6rem; }
+
+  .post-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .post-meta .dot { color: #333; }
+  .post-meta a { color: var(--text-muted); text-decoration: none; }
+  .post-meta a:hover { color: var(--white); }
+
+  .post-excerpt {
+    font-size: 0.92rem;
+    color: #999;
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* POST FORM */
+  .post-form-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .post-form {
+    background: var(--gray);
+    border-radius: 4px;
+    border: 1px solid #2a2a2a;
+    padding: 1.5rem;
+  }
+
+  .form-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .form-tab {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s;
+  }
+  .form-tab.active { color: var(--red); border-bottom-color: var(--red); }
+  .form-tab:hover { color: var(--white); }
+
+  .form-row { margin-bottom: 1rem; }
+  .form-row label {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+  .form-row input, .form-row textarea, .form-row select {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2e2e2e;
+    border-radius: 3px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.6rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+    border-color: var(--red);
+  }
+  .form-row textarea { resize: vertical; min-height: 80px; }
+  .form-row select option { background: #111; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-actions { display: flex; justify-content: flex-end; margin-top: 1.2rem; }
+
+  /* CHALLENGE CARD */
+  .challenge-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .challenge-card:hover { border-color: #444; }
+  .challenge-card .prize {
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.05em;
+  }
+  .challenge-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0.3rem 0 0.4rem;
+  }
+  .challenge-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .challenge-card .deadline {
+    font-size: 0.78rem;
+    color: var(--red);
+    font-weight: 600;
+    margin-top: 0.7rem;
+    font-family: var(--font-head);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .challenge-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--yellow);
+  }
+
+  /* LEADERBOARD */
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .lb-rank {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-muted);
+    width: 1.8rem;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .lb-rank.top { color: var(--yellow); }
+  .lb-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gray-mid);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #aaa;
+  }
+  .lb-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    flex: 1;
+  }
+  .lb-pts {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  /* SIDEBAR */
+  .sidebar-section { margin-bottom: 2.5rem; }
+
+  /* UPCOMING EVENTS */
+  .event-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .event-item:hover { opacity: 0.8; }
+  .event-date {
+    width: 44px;
+    flex-shrink: 0;
+    background: var(--gray);
+    border-radius: 3px;
+    text-align: center;
+    padding: 0.35rem;
+    border-top: 2px solid var(--red);
+  }
+  .event-date .month {
+    font-family: var(--font-head);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .event-date .day {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .event-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+  .event-loc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #1a1a1a;
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  footer .logo { font-size: 1.4rem; }
+  footer p { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--gray);
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 2rem;
+    max-width: 540px;
+    width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-title {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--gray);
+    border: 1px solid #333;
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--white);
+    z-index: 300;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+  .tag {
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid #2e2e2e;
+    border-radius: 2px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .tag:hover { border-color: #555; color: var(--white); }
+
+  .pill-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 99px;
+    margin-left: 0.4rem;
+  }
+
+  /* VIDEO UPLOAD */
+  .video-upload-area {
+    border: 1.5px dashed #333;
+    border-radius: 4px;
+    padding: 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .video-upload-area:hover { border-color: var(--red); background: rgba(232,40,26,0.04); }
+  .video-upload-area input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .video-upload-area .upload-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .video-upload-area .upload-label {
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .video-upload-area .upload-sub { font-size: 0.75rem; color: #555; margin-top: 0.2rem; }
+  .video-preview-wrap {
+    margin-top: 0.8rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #111;
+    display: none;
+  }
+  .video-preview-wrap video { width: 100%; max-height: 200px; display: block; }
+  .video-preview-wrap .vp-name {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 0.4rem 0.7rem;
+    background: #0d0d0d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vp-remove {
+    background: none; border: none; color: var(--red);
+    font-size: 0.8rem; cursor: pointer; font-family: var(--font-head);
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* POST VIDEO IN FEED */
+  .feed-video {
+    width: 100%;
+    border-radius: 3px;
+    background: #111;
+    display: block;
+    margin-top: 0.7rem;
+    max-height: 280px;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 280px; }
+    .main-grid { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .feed-col { padding-right: 0; }
+    .sidebar-col { border-left: none; border-top: 1px solid #1e1e1e; padding-left: 0; padding-top: 2rem; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">THROT<span>TLE</span></div>
+  <ul>
+    <li><a href="#">Races</a></li>
+    <li><a href="#">Challenges</a></li>
+    <li><a href="#">Results</a></li>
+    <li><a href="#">Leaderboard</a></li>
+    <li><a href="#">Community</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">+ Post</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">RC Racing Community</div>
+    <h1 class="hero-title">Race.<br>Challenge.<br><span class="accent">Dominate.</span></h1>
+    <p class="hero-sub">Post your RC race results, throw down challenges, and find events near you. The hub for serious RC racers.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Post a Race</button>
+      <a href="#feed" class="btn-ghost">Browse Feed</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-graphic" viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="700" height="560" fill="#111"/>
+      <!-- track surface -->
+      <rect x="0" y="390" width="700" height="170" fill="#0e0e0e"/>
+      <rect x="0" y="390" width="700" height="3" fill="#1e1e1e"/>
+      <!-- asphalt lines -->
+      <rect x="80" y="430" width="120" height="4" fill="#222" rx="2"/>
+      <rect x="280" y="430" width="120" height="4" fill="#222" rx="2"/>
+      <rect x="480" y="430" width="120" height="4" fill="#222" rx="2"/>
+      <!-- motion blur streaks behind car -->
+      <rect x="0" y="340" width="320" height="3" fill="#e8281a" opacity="0.18"/>
+      <rect x="0" y="348" width="260" height="2" fill="#e8281a" opacity="0.10"/>
+      <rect x="0" y="354" width="380" height="1" fill="#e8281a" opacity="0.07"/>
+      <rect x="0" y="358" width="200" height="2" fill="#c0220f" opacity="0.08"/>
+      <!-- === F1 FERRARI (side view, pointing right) === -->
+      <g transform="translate(350,320)">
+        <!-- ground shadow -->
+        <ellipse cx="0" cy="72" rx="220" ry="14" fill="#000" opacity="0.55"/>
+
+        <!-- REAR WING assembly -->
+        <!-- wing endplates -->
+        <rect x="-195" y="-62" width="6" height="44" rx="1" fill="#c5220f"/>
+        <rect x="-155" y="-62" width="6" height="44" rx="1" fill="#c5220f"/>
+        <!-- wing element top -->
+        <path d="M-195 -62 L-149 -62 L-149 -54 L-195 -50 Z" fill="#e8281a"/>
+        <!-- wing element bottom -->
+        <path d="M-195 -50 L-149 -54 L-149 -48 L-195 -44 Z" fill="#c5220f"/>
+        <!-- DRS pod -->
+        <rect x="-185" y="-68" width="38" height="7" rx="2" fill="#1a1a1a"/>
+
+        <!-- REAR DIFFUSER -->
+        <path d="M-165 58 L-100 52 L-100 66 L-165 72 Z" fill="#111"/>
+        <rect x="-164" y="59" width="4" height="12" fill="#222"/>
+        <rect x="-154" y="58" width="4" height="12" fill="#222"/>
+        <rect x="-144" y="57" width="4" height="11" fill="#222"/>
+        <rect x="-134" y="57" width="4" height="11" fill="#222"/>
+        <rect x="-124" y="56" width="4" height="11" fill="#222"/>
+        <rect x="-114" y="55" width="4" height="11" fill="#222"/>
+
+        <!-- MAIN BODY / SIDEPOD left -->
+        <path d="M-160 20 L-60 10 L-60 55 L-160 60 Z" fill="#c5220f"/>
+        <!-- sidepod cooling vent -->
+        <path d="M-145 22 L-110 16 L-110 26 L-145 32 Z" fill="#111"/>
+        <rect x="-143" y="23" width="2" height="8" fill="#1a1a1a"/>
+        <rect x="-138" y="22" width="2" height="9" fill="#1a1a1a"/>
+        <rect x="-133" y="21" width="2" height="9" fill="#1a1a1a"/>
+        <rect x="-128" y="20" width="2" height="9" fill="#1a1a1a"/>
+        <rect x="-123" y="19" width="2" height="9" fill="#1a1a1a"/>
+        <rect x="-118" y="18" width="2" height="9" fill="#1a1a1a"/>
+        <rect x="-113" y="17" width="2" height="9" fill="#1a1a1a"/>
+
+        <!-- MAIN BODY / SIDEPOD right (far side, slightly muted) -->
+        <path d="M-145 24 L-60 14 L-60 20 L-145 28 Z" fill="#a01c10" opacity="0.7"/>
+
+        <!-- CENTRAL BODY (monocoque) -->
+        <path d="M-60 10 L100 18 L120 30 L120 50 L-60 55 Z" fill="#e8281a"/>
+
+        <!-- FERRARI LOGO area (yellow shield outline on nose) -->
+        <rect x="60" y="26" width="24" height="16" rx="2" fill="#f5c400" opacity="0.9"/>
+        <text x="72" y="38" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="9" fill="#c5220f">SF</text>
+
+        <!-- CAR NUMBER on sidepod -->
+        <text x="-105" y="46" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="22" fill="#f5f2eb" opacity="0.85">16</text>
+
+        <!-- COCKPIT / HALO -->
+        <!-- cockpit opening -->
+        <path d="M-20 10 L40 14 L38 -4 L-18 -4 Z" fill="#0a0a0a"/>
+        <!-- halo bar (titanium-ish) -->
+        <path d="M-22 -4 Q10 -28 42 -4" stroke="#888" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M-22 -4 Q10 -28 42 -4" stroke="#aaa" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- halo centre pillar -->
+        <rect x="6" y="-28" width="6" height="24" rx="2" fill="#999"/>
+        <!-- driver helmet -->
+        <ellipse cx="12" cy="2" rx="16" ry="12" fill="#e8281a"/>
+        <ellipse cx="16" cy="0" rx="10" ry="7" fill="#111" opacity="0.85"/>
+        <ellipse cx="18" cy="-1" rx="6" ry="4" fill="#1e3a6e" opacity="0.7"/>
+
+        <!-- ENGINE COVER / AIRBOX -->
+        <path d="M-40 -4 L-10 -18 L20 -18 L40 -4 Z" fill="#c5220f"/>
+        <!-- airbox inlet -->
+        <path d="M-8 -18 L8 -18 L6 -10 L-6 -10 Z" fill="#111"/>
+
+        <!-- BARGEBOARD / FLOOR edge -->
+        <path d="M-60 55 L120 50 L125 58 L-65 64 Z" fill="#b01e12"/>
+        <!-- floor detail lines -->
+        <line x1="-50" y1="57" x2="110" y2="53" stroke="#8a1610" stroke-width="1"/>
+        <line x1="-30" y1="59" x2="105" y2="55" stroke="#8a1610" stroke-width="1"/>
+
+        <!-- NOSE CONE -->
+        <path d="M100 18 L210 34 L210 46 L100 50 Z" fill="#e8281a"/>
+        <path d="M180 34 L210 34 L210 46 L180 46 Z" fill="#c5220f"/>
+        <!-- nose tip -->
+        <path d="M205 36 L225 39 L205 44 Z" fill="#b01e12"/>
+        <!-- front wing attachment -->
+        <rect x="200" y="38" width="10" height="4" fill="#111"/>
+
+        <!-- FRONT WING -->
+        <!-- main plane -->
+        <path d="M215 34 L280 28 L282 36 L215 44 Z" fill="#e8281a"/>
+        <!-- second element -->
+        <path d="M218 28 L275 22 L277 28 L218 33 Z" fill="#c5220f"/>
+        <!-- endplate right -->
+        <path d="M275 22 L282 22 L282 46 L275 44 Z" fill="#c5220f"/>
+        <!-- endplate left of visible -->
+        <path d="M215 28 L220 28 L220 46 L215 44 Z" fill="#c5220f" opacity="0.6"/>
+        <!-- front wing cascade -->
+        <path d="M230 25 L265 20 L265 23 L230 27 Z" fill="#a01c10"/>
+
+        <!-- REAR WHEEL -->
+        <circle cx="-130" cy="66" r="34" fill="#111"/>
+        <circle cx="-130" cy="66" r="28" fill="#1a1a1a"/>
+        <!-- tyre sidewall Pirelli band -->
+        <path d="M-130 38 A28 28 0 0 1 -102 66" stroke="#f5f2eb" stroke-width="3" fill="none" opacity="0.7"/>
+        <!-- rim -->
+        <circle cx="-130" cy="66" r="18" fill="#2a2a2a"/>
+        <circle cx="-130" cy="66" r="14" fill="#333"/>
+        <!-- brake disc glow -->
+        <circle cx="-130" cy="66" r="8" fill="#e8281a" opacity="0.3"/>
+        <circle cx="-130" cy="66" r="5" fill="#f5c400" opacity="0.4"/>
+        <!-- wheel spokes -->
+        <line x1="-130" y1="52" x2="-130" y2="80" stroke="#555" stroke-width="2"/>
+        <line x1="-116" y1="57" x2="-144" y2="75" stroke="#555" stroke-width="2"/>
+        <line x1="-116" y1="75" x2="-144" y2="57" stroke="#555" stroke-width="2"/>
+
+        <!-- FRONT WHEEL -->
+        <circle cx="100" cy="62" r="30" fill="#111"/>
+        <circle cx="100" cy="62" r="24" fill="#1a1a1a"/>
+        <!-- Pirelli band -->
+        <path d="M100 38 A24 24 0 0 1 124 62" stroke="#f5f2eb" stroke-width="3" fill="none" opacity="0.7"/>
+        <!-- rim -->
+        <circle cx="100" cy="62" r="16" fill="#2a2a2a"/>
+        <circle cx="100" cy="62" r="12" fill="#333"/>
+        <!-- brake disc glow -->
+        <circle cx="100" cy="62" r="7" fill="#e8281a" opacity="0.3"/>
+        <circle cx="100" cy="62" r="4" fill="#f5c400" opacity="0.4"/>
+        <!-- spokes -->
+        <line x1="100" y1="50" x2="100" y2="74" stroke="#555" stroke-width="2"/>
+        <line x1="112" y1="54" x2="88" y2="70" stroke="#555" stroke-width="2"/>
+        <line x1="112" y1="70" x2="88" y2="54" stroke="#555" stroke-width="2"/>
+
+        <!-- FRONT SUSPENSION ARM -->
+        <line x1="80" y1="36" x2="100" y2="48" stroke="#555" stroke-width="3"/>
+        <line x1="90" y1="38" x2="100" y2="56" stroke="#444" stroke-width="2"/>
+        <!-- REAR SUSPENSION ARM -->
+        <line x1="-95" y1="42" x2="-130" y2="52" stroke="#555" stroke-width="3"/>
+        <line x1="-105" y1="46" x2="-130" y2="58" stroke="#444" stroke-width="2"/>
+
+        <!-- EXHAUST -->
+        <circle cx="-148" cy="14" r="5" fill="#111"/>
+        <circle cx="-148" cy="14" r="3" fill="#0a0a0a"/>
+        <!-- heat shimmer above exhaust -->
+        <ellipse cx="-148" cy="6" rx="4" ry="8" fill="#e8281a" opacity="0.06"/>
+      </g>
+
+      <!-- CHECKERED FLAG (top right) -->
+      <g transform="translate(580,30)">
+        <rect x="0" y="0" width="10" height="10" fill="#f5f2eb"/>
+        <rect x="10" y="0" width="10" height="10" fill="#222"/>
+        <rect x="20" y="0" width="10" height="10" fill="#f5f2eb"/>
+        <rect x="0" y="10" width="10" height="10" fill="#222"/>
+        <rect x="10" y="10" width="10" height="10" fill="#f5f2eb"/>
+        <rect x="20" y="10" width="10" height="10" fill="#222"/>
+        <rect x="0" y="20" width="10" height="10" fill="#f5f2eb"/>
+        <rect x="10" y="20" width="10" height="10" fill="#222"/>
+        <rect x="20" y="20" width="10" height="10" fill="#f5f2eb"/>
+        <line x1="5" y1="0" x2="5" y2="-44" stroke="#666" stroke-width="2"/>
+      </g>
+
+      <!-- FERRARI WORDMARK background pill -->
+      <rect x="30" y="30" width="130" height="32" rx="4" fill="#e8281a" opacity="0.12"/>
+      <text x="44" y="52" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="22" fill="#e8281a" letter-spacing="0.05em">FERRARI</text>
+      <text x="44" y="68" font-family="'Barlow Condensed',sans-serif" font-weight="600" font-size="11" fill="#888" letter-spacing="0.2em">SCUDERIA</text>
+
+      <!-- speed particles right side -->
+      <circle cx="620" cy="320" r="2" fill="#e8281a" opacity="0.4"/>
+      <circle cx="640" cy="330" r="1.5" fill="#e8281a" opacity="0.3"/>
+      <circle cx="660" cy="340" r="1" fill="#f5c400" opacity="0.3"/>
+      <circle cx="600" cy="310" r="1.5" fill="#e8281a" opacity="0.2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num" id="stat-races">0</div>
+    <div class="stat-label">Races Posted</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="stat-challenges">0</div>
+    <div class="stat-label">Active Challenges</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="stat-members">0</div>
+    <div class="stat-label">Community Members</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="stat-tracks">0</div>
+    <div class="stat-label">Tracks Listed</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-grid" id="feed">
+  <!-- FEED -->
+  <main class="feed-col">
+
+    <!-- POST FORM -->
+    <div class="post-form-section">
+      <div class="section-head">
+        <div class="section-title">Post to the Feed</div>
+      </div>
+      <div class="post-form">
+        <div class="form-tabs">
+          <button class="form-tab active" onclick="switchTab(this,'race')">Race Result</button>
+          <button class="form-tab" onclick="switchTab(this,'challenge')">Challenge</button>
+          <button class="form-tab" onclick="switchTab(this,'event')">Event</button>
+        </div>
+
+        <div id="tab-race">
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Race Title</label>
+              <input type="text" id="race-title" placeholder="e.g. Sunday Showdown at Dusty Pines">
+            </div>
+            <div class="form-row">
+              <label>Track / Location</label>
+              <input type="text" id="race-loc" placeholder="Track name or city">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Class / Category</label>
+              <select id="race-class">
+                <option value="">Select class...</option>
+                <option>1/10 Buggy</option>
+                <option>1/8 Buggy</option>
+                <option>Short Course</option>
+                <option>Truggies</option>
+                <option>Stadium Truck</option>
+                <option>Rock Crawler</option>
+                <option>Drag Racing</option>
+                <option>Oval / Carpet</option>
+                <option>Open / Multi-class</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Finish Position</label>
+              <input type="text" id="race-pos" placeholder="e.g. 1st of 18">
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Details / Recap</label>
+            <textarea id="race-detail" placeholder="What happened? Highlight moments, lap times, rivals..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>Video (optional)</label>
+            <div class="video-upload-area" id="race-vupload-area">
+              <input type="file" accept="video/*" id="race-video" onchange="handleVideo('race')">
+              <div class="upload-icon">🎬</div>
+              <div class="upload-label">Drop a video or click to upload</div>
+              <div class="upload-sub">MP4, MOV, AVI — max 500MB</div>
+            </div>
+            <div class="video-preview-wrap" id="race-vpreview">
+              <video id="race-vplayer" controls></video>
+              <div class="vp-name"><span id="race-vname"></span><button class="vp-remove" onclick="removeVideo('race')">Remove</button></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="submitPost('race')">Post Race Result</button>
+          </div>
+        </div>
+
+        <div id="tab-challenge" style="display:none">
+          <div class="form-row">
+            <label>Challenge Name</label>
+            <input type="text" id="ch-title" placeholder="e.g. King of the Hill Drift Battle">
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Challenge Type</label>
+              <select id="ch-type">
+                <option>Fastest Lap</option>
+                <option>Best Drift</option>
+                <option>Obstacle Course</option>
+                <option>Head-to-Head</option>
+                <option>Longest Jump</option>
+                <option>Freestyle</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Deadline</label>
+              <input type="date" id="ch-deadline">
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Description & Rules</label>
+            <textarea id="ch-desc" placeholder="Describe the challenge, rules, how to submit..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>Video (optional)</label>
+            <div class="video-upload-area">
+              <input type="file" accept="video/*" id="ch-video" onchange="handleVideo('ch')">
+              <div class="upload-icon">🎬</div>
+              <div class="upload-label">Drop a video or click to upload</div>
+              <div class="upload-sub">MP4, MOV, AVI — max 500MB</div>
+            </div>
+            <div class="video-preview-wrap" id="ch-vpreview">
+              <video id="ch-vplayer" controls></video>
+              <div class="vp-name"><span id="ch-vname"></span><button class="vp-remove" onclick="removeVideo('ch')">Remove</button></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="submitPost('challenge')">Post Challenge</button>
+          </div>
+        </div>
+
+        <div id="tab-event" style="display:none">
+          <div class="form-row">
+            <label>Event Name</label>
+            <input type="text" id="ev-title" placeholder="e.g. Regional Championship Round 3">
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Date</label>
+              <input type="date" id="ev-date">
+            </div>
+            <div class="form-row">
+              <label>Location</label>
+              <input type="text" id="ev-loc" placeholder="City, track name">
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Details</label>
+            <textarea id="ev-detail" placeholder="Entry fee, classes, registration link, contact..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>Video / Promo (optional)</label>
+            <div class="video-upload-area">
+              <input type="file" accept="video/*" id="ev-video" onchange="handleVideo('ev')">
+              <div class="upload-icon">🎬</div>
+              <div class="upload-label">Drop a video or click to upload</div>
+              <div class="upload-sub">MP4, MOV, AVI — max 500MB</div>
+            </div>
+            <div class="video-preview-wrap" id="ev-vpreview">
+              <video id="ev-vplayer" controls></video>
+              <div class="vp-name"><span id="ev-vname"></span><button class="vp-remove" onclick="removeVideo('ev')">Remove</button></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="submitPost('event')">Post Event</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE FEED -->
+    <div>
+      <div class="section-head">
+        <div class="section-title">Latest Activity</div>
+        <div class="section-tag">Live</div>
+        <div style="display:flex;gap:0.5rem;margin-left:auto;">
+          <button class="tag active-tag" onclick="filterFeed('')">All</button>
+          <button class="tag" onclick="filterFeed('race')">Races</button>
+          <button class="tag" onclick="filterFeed('challenge')">Challenges</button>
+          <button class="tag" onclick="filterFeed('event')">Events</button>
+        </div>
+      </div>
+
+      <div id="feed-list">
+        <!-- Posts injected by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-col">
+
+    <!-- ACTIVE CHALLENGES -->
+    <div class="sidebar-section">
+      <div class="section-head">
+        <div class="section-title">Active Challenges</div>
+        <div class="pill-count" id="challenges-count">0</div>
+      </div>
+      <div id="sidebar-challenges">
+        <p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No challenges posted yet. Be the first to throw one down!</p>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="sidebar-section">
+      <div class="section-head">
+        <div class="section-title">Leaderboard</div>
+      </div>
+      <div id="leaderboard">
+        <p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No races posted yet — post your first race to appear here!</p>
+      </div>
+    </div>
+
+    <!-- UPCOMING EVENTS -->
+    <div class="sidebar-section">
+      <div class="section-head">
+        <div class="section-title">Upcoming Events</div>
+      </div>
+      <div id="sidebar-events">
+        <p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No events posted yet. Post an event to list it here!</p>
+      </div>
+    </div>
+
+    <!-- TRACKS -->
+    <div class="sidebar-section">
+      <div class="section-head"><div class="section-title">Tracks Mentioned</div></div>
+      <div id="sidebar-tracks">
+        <p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">Tracks will appear here as races and events are posted.</p>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">THROT<span>TLE</span></div>
+  <p>The RC Racing Community · Built for racers, by racers</p>
+  <p style="font-size:0.82rem; color:#444">© 2026 Throttle RC</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Post to Throttle</div>
+    <div class="form-tabs">
+      <button class="form-tab active" onclick="switchModalTab(this,'mrace')">Race</button>
+      <button class="form-tab" onclick="switchModalTab(this,'mchallenge')">Challenge</button>
+      <button class="form-tab" onclick="switchModalTab(this,'mevent')">Event</button>
+    </div>
+    <div id="mtab-mrace">
+      <div class="form-row"><label>Race Title</label><input type="text" id="m-race-title" placeholder="Title"></div>
+      <div class="form-grid">
+        <div class="form-row"><label>Track</label><input type="text" id="m-race-loc" placeholder="Location"></div>
+        <div class="form-row"><label>Class</label><select id="m-race-class"><option>1/10 Buggy</option><option>1/8 Buggy</option><option>Short Course</option><option>Truggies</option><option>Drag Racing</option></select></div>
+      </div>
+      <div class="form-row"><label>Recap</label><textarea id="m-race-detail" placeholder="What happened?"></textarea></div>
+      <div class="form-row">
+        <label>Video (optional)</label>
+        <div class="video-upload-area">
+          <input type="file" accept="video/*" id="m-race-video" onchange="handleVideo('m-race')">
+          <div class="upload-icon">🎬</div>
+          <div class="upload-label">Drop a video or click to upload</div>
+          <div class="upload-sub">MP4, MOV, AVI</div>
+        </div>
+        <div class="video-preview-wrap" id="m-race-vpreview">
+          <video id="m-race-vplayer" controls></video>
+          <div class="vp-name"><span id="m-race-vname"></span><button class="vp-remove" onclick="removeVideo('m-race')">Remove</button></div>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn-primary" onclick="submitModal('race')">Post Race</button></div>
+    </div>
+    <div id="mtab-mchallenge" style="display:none">
+      <div class="form-row"><label>Challenge Name</label><input type="text" id="m-ch-title" placeholder="Title"></div>
+      <div class="form-row"><label>Description</label><textarea id="m-ch-desc" placeholder="Rules and how to enter..."></textarea></div>
+      <div class="form-row">
+        <label>Video (optional)</label>
+        <div class="video-upload-area">
+          <input type="file" accept="video/*" id="m-ch-video" onchange="handleVideo('m-ch')">
+          <div class="upload-icon">🎬</div>
+          <div class="upload-label">Drop a video or click to upload</div>
+          <div class="upload-sub">MP4, MOV, AVI</div>
+        </div>
+        <div class="video-preview-wrap" id="m-ch-vpreview">
+          <video id="m-ch-vplayer" controls></video>
+          <div class="vp-name"><span id="m-ch-vname"></span><button class="vp-remove" onclick="removeVideo('m-ch')">Remove</button></div>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn-primary" onclick="submitModal('challenge')">Post Challenge</button></div>
+    </div>
+    <div id="mtab-mevent" style="display:none">
+      <div class="form-row"><label>Event Name</label><input type="text" id="m-ev-title" placeholder="Title"></div>
+      <div class="form-grid">
+        <div class="form-row"><label>Date</label><input type="date" id="m-ev-date"></div>
+        <div class="form-row"><label>Location</label><input type="text" id="m-ev-loc" placeholder="City, track"></div>
+      </div>
+      <div class="form-actions"><button class="btn-primary" onclick="submitModal('event')">Post Event</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── LIVE STATS (persisted in localStorage) ──────────────────────────
+const STATS_KEY = 'throttle_stats_v1';
+const POSTS_KEY = 'throttle_posts_v1';
+
+function loadStats() {
+  try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { races:0, challenges:0, members:0, tracks:0 }; }
+  catch(e) { return { races:0, challenges:0, members:0, tracks:0 }; }
+}
+function saveStats(s) { localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
+
+function loadSavedPosts() {
+  try { return JSON.parse(localStorage.getItem(POSTS_KEY)) || []; }
+  catch(e) { return []; }
+}
+function savePosts() { 
+  // Store posts without video blob URLs (they don't persist across sessions)
+  const toSave = posts.map(p => { const c = {...p}; delete c.videoUrl; return c; });
+  try { localStorage.setItem(POSTS_KEY, JSON.stringify(toSave.slice(0,50))); } catch(e){}
+}
+
+// ── ANIMATE COUNTER ─────────────────────────────────────────────────
+function animateCounter(el, from, to, duration) {
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = Math.round(from + (to - from) * ease);
+    el.textContent = val.toLocaleString();
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = to.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+
+function updateStatDisplay(key, newVal, animate) {
+  const idMap = { races:'stat-races', challenges:'stat-challenges', members:'stat-members', tracks:'stat-tracks' };
+  const el = document.getElementById(idMap[key]);
+  if (!el) return;
+  const current = parseInt(el.textContent.replace(/,/g,'')) || 0;
+  if (animate) animateCounter(el, current, newVal, 600);
+  else el.textContent = newVal.toLocaleString();
+}
+
+function incrementStat(key) {
+  const s = loadStats();
+  s[key] = (s[key] || 0) + 1;
+  // Each new unique poster = +1 member, each new track location = +1 track
+  saveStats(s);
+  updateStatDisplay(key, s[key], true);
+  return s;
+}
+
+// ── POSTS ────────────────────────────────────────────────────────────
+const posts = loadSavedPosts();
+
+let activeFilter = '';
+
+// ── VIDEO HANDLING ───────────────────────────────────────────────────
+const videoStore = {}; // prefix -> { url, name }
+
+function handleVideo(prefix) {
+  const input = document.getElementById(prefix + '-video');
+  if (!input || !input.files[0]) return;
+  const file = input.files[0];
+  const url = URL.createObjectURL(file);
+  videoStore[prefix] = { url, name: file.name };
+  const player = document.getElementById(prefix + '-vplayer');
+  const preview = document.getElementById(prefix + '-vpreview');
+  const nameEl = document.getElementById(prefix + '-vname');
+  if (player) { player.src = url; }
+  if (preview) preview.style.display = 'block';
+  if (nameEl) nameEl.textContent = file.name;
+}
+
+function removeVideo(prefix) {
+  delete videoStore[prefix];
+  const player = document.getElementById(prefix + '-vplayer');
+  const preview = document.getElementById(prefix + '-vpreview');
+  const input = document.getElementById(prefix + '-video');
+  if (player) { player.src = ''; }
+  if (preview) preview.style.display = 'none';
+  if (input) input.value = '';
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────
+function getBadge(type) {
+  const map = { race:'badge-race', challenge:'badge-challenge', event:'badge-event', result:'badge-result' };
+  const labels = { race:'Race Result', challenge:'Challenge', event:'Event', result:'Result' };
+  return `<span class="type-badge ${map[type]||'badge-race'}">${labels[type]||type}</span>`;
+}
+
+function svgThumb(type) {
+  const cols = { race:'#e8281a', challenge:'#f5c400', event:'#5ba4e8' };
+  const c = cols[type]||'#e8281a';
+  return `<svg viewBox="0 0 110 75" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="75" fill="#1c1c1c"/><rect x="0" y="36" width="80" height="2" fill="${c}" opacity="0.4"/><circle cx="60" cy="38" r="18" fill="${c}" opacity="0.12"/><text x="55" y="44" font-family="'Barlow Condensed',sans-serif" font-size="18" font-weight="900" fill="${c}" text-anchor="middle">${type==='race'?'🏁':type==='challenge'?'⚡':'📅'}</text></svg>`;
+}
+
+function renderFeed(filter) {
+  const list = document.getElementById('feed-list');
+  const filtered = filter ? posts.filter(p=>p.type===filter) : posts;
+  if (!filtered.length) { list.innerHTML = '<p style="color:var(--text-muted);padding:2rem 0;text-align:center;">No posts yet — be the first to post!</p>'; return; }
+  list.innerHTML = filtered.map((p,i) => {
+    const videoHtml = p.videoUrl ? `<video class="feed-video" src="${p.videoUrl}" controls preload="metadata"></video>` : '';
+    if (i === 0 && !filter) return `
+      <div class="post-card featured">
+        <div class="post-img-lg">${svgThumb(p.type).replace('viewBox="0 0 110 75"','viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"')}</div>
+        ${getBadge(p.type)}
+        <a class="post-title lg" href="#">${p.title}</a>
+        <p class="post-excerpt">${p.detail}</p>
+        ${videoHtml}
+        <div class="post-meta"><span>@${p.user}</span><span class="dot">·</span><span>${p.time}</span>${p.loc?`<span class="dot">·</span><span>${p.loc}</span>`:''}</div>
+      </div>`;
+    return `
+      <div class="post-card">
+        <div style="flex:1;min-width:0;">
+          ${getBadge(p.type)}
+          <a class="post-title" href="#">${p.title}</a>
+          <p class="post-excerpt">${p.detail}</p>
+          ${videoHtml}
+          <div class="post-meta"><span>@${p.user}</span><span class="dot">·</span><span>${p.time}</span>${p.loc?`<span class="dot">·</span><span>${p.loc}</span>`:''}</div>
+        </div>
+        ${!p.videoUrl ? `<div class="post-img">${svgThumb(p.type)}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function renderLB() {
+  // Build leaderboard 100% from real posts
+  const scores = {};
+  posts.forEach(p => {
+    if (!scores[p.user]) scores[p.user] = { pts: 0, abbr: p.user.slice(0,2).toUpperCase() };
+    scores[p.user].pts += p.type==='race' ? 100 : p.type==='challenge' ? 80 : 50;
+  });
+  const sorted = Object.entries(scores).sort((a,b)=>b[1].pts-a[1].pts).slice(0,8);
+  const el = document.getElementById('leaderboard');
+  if (!sorted.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No races posted yet — post your first race to appear here!</p>';
+    return;
+  }
+  el.innerHTML = sorted.map(([name,r],i) => `
+    <div class="lb-row">
+      <div class="lb-rank ${i<3?'top':''}">${i+1}</div>
+      <div class="lb-avatar">${r.abbr}</div>
+      <div class="lb-name">${name}</div>
+      <div class="lb-pts">${r.pts.toLocaleString()} pts</div>
+    </div>`).join('');
+}
+
+function renderSidebarChallenges() {
+  const challenges = posts.filter(p => p.type === 'challenge');
+  const el = document.getElementById('sidebar-challenges');
+  const countEl = document.getElementById('challenges-count');
+  if (countEl) countEl.textContent = challenges.length;
+  if (!challenges.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No challenges posted yet. Be the first to throw one down!</p>';
+    return;
+  }
+  el.innerHTML = challenges.slice(0,3).map(p => `
+    <div class="challenge-card">
+      <div class="challenge-bar" style="width:60%"></div>
+      <h3>${p.title}</h3>
+      <p>${p.detail ? p.detail.slice(0,90)+(p.detail.length>90?'…':'') : ''}</p>
+      <div class="deadline">Posted by @${p.user} · ${p.time}</div>
+    </div>`).join('');
+}
+
+function renderSidebarEvents() {
+  const events = posts.filter(p => p.type === 'event');
+  const el = document.getElementById('sidebar-events');
+  if (!events.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">No events posted yet. Post an event to list it here!</p>';
+    return;
+  }
+  el.innerHTML = events.slice(0,4).map(p => {
+    const dateStr = p.evDate || '';
+    let month = '', day = '';
+    if (dateStr) { const d = new Date(dateStr + 'T00:00:00'); month = d.toLocaleString('default',{month:'short'}).toUpperCase(); day = d.getDate(); }
+    return `
+    <div class="event-item">
+      ${dateStr ? `<div class="event-date"><div class="month">${month}</div><div class="day">${day}</div></div>` : ''}
+      <div>
+        <div class="event-title">${p.title}</div>
+        <div class="event-loc">${p.loc || 'Location not specified'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSidebarTracks() {
+  const tracks = [...new Set(posts.filter(p=>p.loc && p.loc.trim()).map(p=>p.loc.trim()))];
+  const el = document.getElementById('sidebar-tracks');
+  if (!tracks.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;padding:1rem 0;">Tracks will appear here as races and events are posted.</p>';
+    return;
+  }
+  el.innerHTML = `<div class="tag-row">${tracks.slice(0,10).map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+}
+
+function renderAllSidebar() {
+  renderLB();
+  renderSidebarChallenges();
+  renderSidebarEvents();
+  renderSidebarTracks();
+}
+
+function filterFeed(f) {
+  activeFilter = f;
+  renderFeed(f);
+  document.querySelectorAll('.active-tag').forEach(b=>b.classList.remove('active-tag'));
+}
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.post-form .form-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['race','challenge','event'].forEach(t=>{ document.getElementById('tab-'+t).style.display = t===id?'block':'none'; });
+}
+
+function switchModalTab(btn, id) {
+  document.querySelectorAll('.modal .form-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['mrace','mchallenge','mevent'].forEach(t=>{ document.getElementById('mtab-'+t).style.display = t===id?'block':'none'; });
+}
+
+// ── SUBMIT ───────────────────────────────────────────────────────────
+function submitPost(type) {
+  const prefixMap = { race:'race', challenge:'ch', event:'ev' };
+  const prefix = prefixMap[type];
+  let title='', loc='', detail='', evDate='';
+  if (type==='race') { title=document.getElementById('race-title').value; loc=document.getElementById('race-loc').value; detail=document.getElementById('race-detail').value; }
+  if (type==='challenge') { title=document.getElementById('ch-title').value; detail=document.getElementById('ch-desc').value; }
+  if (type==='event') { title=document.getElementById('ev-title').value; loc=document.getElementById('ev-loc').value; detail=document.getElementById('ev-detail').value; evDate=document.getElementById('ev-date').value; }
+  if (!title.trim()) { showToast('Please enter a title before posting.'); return; }
+
+  const videoData = videoStore[prefix] || null;
+  const post = { type, title, user:'You', time:'Just now', loc, detail: detail||'', videoUrl: videoData ? videoData.url : null, evDate };
+  posts.unshift(post);
+
+  if (type==='race') incrementStat('races');
+  if (type==='challenge') incrementStat('challenges');
+  if (loc) incrementStat('tracks');
+  incrementStat('members');
+  savePosts();
+
+  renderFeed(activeFilter);
+  renderAllSidebar();
+  removeVideo(prefix);
+  showToast('Posted! Your ' + type + ' is live.');
+}
+
+function submitModal(type) {
+  const prefixMap = { race:'m-race', challenge:'m-ch', event:'m-ev' };
+  const prefix = prefixMap[type];
+  let title='', loc='', detail='', evDate='';
+  if (type==='race') { title=document.getElementById('m-race-title').value; detail=document.getElementById('m-race-detail').value; }
+  if (type==='challenge') { title=document.getElementById('m-ch-title').value; detail=document.getElementById('m-ch-desc').value; }
+  if (type==='event') { title=document.getElementById('m-ev-title').value; loc=document.getElementById('m-ev-loc').value; evDate=document.getElementById('m-ev-date').value; }
+  if (!title.trim()) { showToast('Please enter a title.'); return; }
+
+  const videoData = videoStore[prefix] || null;
+  const post = { type, title, user:'You', time:'Just now', loc, detail: detail||'', videoUrl: videoData ? videoData.url : null, evDate };
+  posts.unshift(post);
+
+  if (type==='race') incrementStat('races');
+  if (type==='challenge') incrementStat('challenges');
+  if (loc) incrementStat('tracks');
+  incrementStat('members');
+  savePosts();
+
+  renderFeed(activeFilter);
+  renderAllSidebar();
+  removeVideo(prefix);
+  closeModal();
+  showToast('Posted! Your ' + type + ' is now live.');
+}
+
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>{ t.style.display = 'none'; }, 3500);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────
+(function init() {
+  const s = loadStats();
+  updateStatDisplay('races', s.races, false);
+  updateStatDisplay('challenges', s.challenges, false);
+  updateStatDisplay('members', s.members, false);
+  updateStatDisplay('tracks', s.tracks, false);
+  renderFeed('');
+  renderAllSidebar();
+})();
+</script>
+</body>
+</html>
